@@ -1,0 +1,3 @@
+<h1>Delete "{{ object.name }}"?</h1>
+<form method="post">{% csrf_token %}<button>Yes, delete</button></form>
+<a href="{% url 'project_list' %}">Cancel</a>

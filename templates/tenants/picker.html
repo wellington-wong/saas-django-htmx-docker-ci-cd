@@ -1,0 +1,3 @@
+<h1>Choose an organization</h1>
+<ul>{% for m, url in memberships %}<li><a href="{{ url }}">{{ m.organization.name }}</a> ({{ m.role }})</li>{% endfor %}</ul>
+<a href="{% url 'organization_create' %}">+ New organization</a>

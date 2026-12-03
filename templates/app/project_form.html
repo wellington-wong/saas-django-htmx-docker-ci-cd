@@ -1,0 +1,3 @@
+<h1>{% if object %}Edit{% else %}New{% endif %} project</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save</button></form>
+<a href="{% url 'project_list' %}">Cancel</a>

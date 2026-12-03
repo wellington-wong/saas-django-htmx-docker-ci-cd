@@ -1,0 +1,27 @@
+<h1>{{ request.organization.name }} · Projects</h1>
+<a href="{% url 'project_create' %}">+ New project</a>
+<ul>
+
+    {% for project in object_list %}
+    <li>
+        {{ project.name }}
+        <a href="{% url 'project_update' project.pk %}">edit</a>
+        {% if request.membership.is_admin %}
+        <a href="{% url 'project_delete' project.pk %}">delete</a>
+        {% endif %}
+    </li>
+    {% empty %}
+
+    <li>No projects yet.</li>
+    {% endfor %}
+</ul>
+{% if is_paginated %}
+<p>
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">‹ Prev</a>{% endif %}
+    Page {{ page_obj.number }} of {{ paginator.num_pages }}
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next ›</a>{% endif %}
+</p>
+
+
+{% endif %}
+<a href="/">← Dashboard</a>
