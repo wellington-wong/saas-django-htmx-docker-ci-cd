@@ -1,0 +1,59 @@
+{% extends "layouts/app.html" %}
+{% block page_title %}Billing{% endblock %}
+{% block content %}
+
+
+<div class="max-w-3xl space-y-6">
+
+    <div class="rounded-lg border border-slate-200 bg-white p-6">
+        <p class="text-sm text-slate-500">Current plan</p>
+        <p class="mt-1 text-2xl font-semibold">{{ current_plan.name }}</p>
+
+        {% if subscription.is_paid %}
+        <p class="mt-1 text-sm text-slate-600">
+
+
+
+            {% if subscription.status == "past_due" %}
+            <span class="font-medium text-red-600">Payment failed.</span> Update your card to keep your plan.
+            {% elif subscription.cancel_at_period_end %}
+            Cancels on {{ subscription.current_period_end|date:"M j, Y" }}.
+            {% else %}
+            Renews on {{ subscription.current_period_end|date:"M j, Y" }}.
+            {% endif %}
+
+        </p>
+        <form method="post" action="{% url 'billing_portal' %}" class="mt-4">{% csrf_token %}
+            <button class="rounded-md bg-slate-900 px-3 py-2 text-sm text-white hover:bg-slate-700">
+                Manage billing
+            </button>
+            <span class="ml-2 text-xs text-slate-500">Change plan, update card, view invoices, or cancel.</span>
+        </form>
+        {% else %}
+        <p class="mt-1 text-sm text-slate-600">Up to {{ current_plan.limits.projects }} projects. Upgrade to unlock more.</p>
+
+        {% endif %}
+    </div>
+
+    {% if not subscription.is_paid %}
+    <div class="grid gap-4 sm:grid-cols-2">
+        {% for key, plan in plans %}
+        <div class="rounded-lg border border-slate-200 bg-white p-6">
+            <p class="font-semibold">{{ plan.name }}</p>
+            <p class="mt-1 text-2xl font-semibold">{{ plan.price }}</p>
+            <p class="mt-2 text-sm text-slate-500">Up to {{ plan.limits.projects }} projects</p>
+
+
+            <p class="mt-2 text-sm text-slate-500">Up to {{ plan.limits.projects }} projects</p>
+            <form method="post" action="{% url 'billing_checkout' key %}" class="mt-4">{% csrf_token %}
+                <button class="w-full rounded-md bg-slate-900 px-3 py-2 text-sm text-white hover:bg-slate-700">
+                    Upgrade to {{ plan.name }}
+                </button>
+            </form>
+        </div>
+
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

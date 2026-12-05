@@ -1,3 +1,6 @@
+{% extends "layouts/app.html" %}
+
 <h1>{{ request.organization.name }}</h1>
+
 <p>Signed in as {{ request.user.email }} ({{ request.membership.role }})</p>
 <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button>Log out</button></form>

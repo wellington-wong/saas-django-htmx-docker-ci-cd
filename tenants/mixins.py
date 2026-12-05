@@ -31,3 +31,9 @@ class OrgAdminRequiredMixin(OrgRequiredMixin):
     def check_membership(self, membership):
         if not membership.is_admin:
             raise PermissionDenied
+
+
+class OrgOwnerRequiredMixin(OrgRequiredMixin):
+    def check_membership(self, membership):
+        if membership.role != Membership.Role.OWNER:
+            raise PermissionDenied

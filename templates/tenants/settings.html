@@ -14,7 +14,12 @@
 
     <div class="p-5">
         <p class="font-medium">Billing</p>
-        <p class="text-sm text-slate-500">Plans and invoices are coming in the Stripe step.</p>
+        {% if request.membership.role == "owner" %}
+        <a href="{% url 'billing_overview' %}" class="text-sm text-slate-600 underline hover:text-slate-900">Manage plan and invoices</a>
+        {% else %}
+        <p class="text-sm text-slate-500">Only the organization owner can manage billing.</p>
+        {% endif %}
     </div>
 </div>
+
 {% endblock %}

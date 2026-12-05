@@ -151,8 +151,8 @@ AUTHENTICATION_BACKENDS = ["allauth.account.auth_backends.AuthenticationBackend"
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
-SITE_ID = 1
 
+SITE_ID = 1
 CELERY_BROKER_URL = env("REDIS_URL")
 
 
@@ -161,6 +161,7 @@ BASE_DOMAIN = env("BASE_DOMAIN", default="lvh.me")   # prod: yoursaas.com
 ALLOWED_HOSTS += [f".{BASE_DOMAIN}", BASE_DOMAIN]
 
 # Share the login session across subdomains
+
 SESSION_COOKIE_DOMAIN = f".{BASE_DOMAIN}"
 CSRF_COOKIE_DOMAIN = f".{BASE_DOMAIN}"
 
@@ -170,8 +171,16 @@ AUTH_USER_MODEL = "accounts.User"
 LOGIN_URL = "account_login"
 LOGIN_REDIRECT_URL = "/"
 
+
 # allauth: email-only, no username field
 ACCOUNT_USER_MODEL_USERNAME_FIELD = None
 ACCOUNT_LOGIN_METHODS = {"email"}
 ACCOUNT_SIGNUP_FIELDS = ["email*", "password1*", "password2*"]
 ACCOUNT_EMAIL_VERIFICATION = "optional"   # switch to "mandatory" once email sending works
+
+STRIPE_SECRET_KEY = env("STRIPE_SECRET_KEY", default="")
+STRIPE_WEBHOOK_SECRET = env("STRIPE_WEBHOOK_SECRET", default="")
+STRIPE_PRICES = {
+    "pro": env("STRIPE_PRICE_PRO", default=""),
+    "team": env("STRIPE_PRICE_TEAM", default=""),
+}
