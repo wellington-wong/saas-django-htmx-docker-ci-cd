@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ request.organization.name|default:"MySaaS" }}{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+    <style>[x-cloak]{display:none !important}</style>
+</head>
+<body class="h-full text-slate-900" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+
+
+<div x-data="{ open: false }" class="min-h-full">
+    <!-- Mobile backdrop -->
+    <div x-show="open" x-cloak @click="open = false" class="fixed inset-0 z-40 bg-slate-900/50 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside :class="open ? 'translate-x-0' : '-translate-x-full'"
+           class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-slate-200 bg-white transition-transform lg:translate-x-0">
+
+
+        <!-- Org header + switcher -->
+        <div class="relative border-b border-slate-200 p-4" x-data="{ menu: false }">
+            <button @click="menu = !menu"
+                    class="flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left hover:bg-slate-100">
+                <span class="truncate font-semibold">{{ request.organization.name }}</span>
+                <span class="text-slate-400">⌄</span>
+            </button>
+            <div x-show="menu" x-cloak @click.outside="menu = false"
+                 class="absolute inset-x-4 z-10 mt-1 rounded-md border border-slate-200 bg-white py-1 shadow-lg">
+
+                {% for o, url in org_switcher %}
+                <a href="{{ url }}" class="block px-3 py-2 text-sm hover:bg-slate-50">{{ o.name }}</a>
+                {% endfor %}
+                <a href="{% url 'organization_create' %}"
+                   class="block border-t border-slate-100 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50">+ New organization</a>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+
+
+        <nav class="flex-1 overflow-y-auto px-3 py-4">
+            <ul class="space-y-1">
+                {% for item in nav_main %}
+                <li><a href="{{ item.url }}"
+                       class="block rounded-md px-3 py-2 text-sm font-medium {% if item.active %}bg-slate-900 text-white{% else %}text-slate-700 hover:bg-slate-100{% endif %}">{{ item.label }}</a></li>
+                {% endfor %}
+            </ul>
+
+
+
+
+            <p class="mb-2 mt-6 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">Workspace</p>
+            <ul class="space-y-1">
+                {% for item in nav_workspace %}
+                <li><a href="{{ item.url }}"
+                       class="block rounded-md px-3 py-2 text-sm font-medium {% if item.active %}bg-slate-900 text-white{% else %}text-slate-700 hover:bg-slate-100{% endif %}">{{ item.label }}</a></li>
+                {% endfor %}
+            </ul>
+
+        </nav>
+        <!-- Profile -->
+        <div class="border-t border-slate-200 p-3">
+            <a href="{{ nav_profile.url }}"
+               class="flex items-center gap-3 rounded-md px-2 py-2 hover:bg-slate-100 {% if nav_profile.active %}bg-slate-100{% endif %}">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-medium text-white">{{ request.user.email|first|upper }}</span>
+                <span class="min-w-0">
+          <span class="block truncate text-sm font-medium">{{ request.user.email }}</span>
+          <span class="block text-xs capitalize text-slate-500">{{ request.membership.role }}</span>
+
+        </span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main column -->
+    <div class="lg:pl-64">
+        <header class="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-slate-200 bg-white/80 px-4 backdrop-blur sm:px-6">
+            <button class="lg:hidden" @click="open = true" aria-label="Open menu">☰</button>
+
+
+            <h1 class="text-lg font-semibold">{% block page_title %}{% endblock %}</h1>
+            <div class="ml-auto">{% block actions %}{% endblock %}</div>
+        </header>
+
+        {% if messages %}
+        <div class="space-y-2 px-4 pt-4 sm:px-6 lg:px-8">
+            {% for message in messages %}
+            <div class="rounded-md border border-slate-200 bg-white px-4 py-3 text-sm">{{ message }}</div>
+
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <main class="p-4 sm:p-6 lg:p-8">{% block content %}{% endblock %}</main>
+    </div>
+</div>
+</body>
+</html>

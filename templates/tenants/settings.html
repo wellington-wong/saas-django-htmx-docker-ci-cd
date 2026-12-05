@@ -1,0 +1,20 @@
+{% extends "layouts/app.html" %}
+{% block page_title %}Settings{% endblock %}
+{% block content %}
+
+<div class="max-w-2xl divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+    <div class="p-5">
+        <p class="font-medium">General</p>
+        <p class="text-sm text-slate-500">{{ request.organization.name }} · {{ request.organization.slug }}</p>
+    </div>
+    <div class="p-5">
+        <p class="font-medium">Members</p>
+        <p class="text-sm text-slate-500">Invites and roles are coming in a later step.</p>
+    </div>
+
+    <div class="p-5">
+        <p class="font-medium">Billing</p>
+        <p class="text-sm text-slate-500">Plans and invoices are coming in the Stripe step.</p>
+    </div>
+</div>
+{% endblock %}

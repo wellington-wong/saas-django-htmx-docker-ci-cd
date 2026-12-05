@@ -4,7 +4,7 @@ from django.shortcuts import render
 
 from django.views.generic import TemplateView
 from .forms import OrganizationForm
-from .mixins import OrgRequiredMixin
+from .mixins import OrgAdminRequiredMixin, OrgRequiredMixin
 from .services import create_organization
 from django.conf import settings
 
@@ -49,3 +49,23 @@ def organization_create(request):
         org = create_organization(user=request.user, name=form.cleaned_data["name"])
         return HttpResponseRedirect(org_url(request, org))
     return render(request, "tenants/create.html", {"form": form})
+
+class Placeholder(OrgRequiredMixin, TemplateView):
+
+
+   template_name = "placeholder.html"
+   title = ""
+   blurb = ""
+
+   def get_context_data(self, **kwargs):
+      ctx = super().get_context_data(**kwargs)
+      ctx.update(title=self.title, blurb=self.blurb)
+      return ctx
+
+
+class OrgSettings(OrgAdminRequiredMixin, TemplateView):
+  template_name = "tenants/settings.html"
+
+
+class Profile(OrgRequiredMixin, TemplateView):
+     template_name = "tenants/profile.html"
