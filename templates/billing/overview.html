@@ -35,9 +35,33 @@
         {% endif %}
     </div>
 
+    <div class="rounded-lg border border-slate-200 bg-white p-6">
+        <p class="font-medium">Usage</p>
+        {% for u in usage %}
+        <div class="mt-4">
+            <div class="flex justify-between text-sm">
+                <span>{{ u.label }}</span>
+
+
+                <span class="text-slate-600">{{ u.used }}{% if u.limit is not None %} / {{ u.limit }}{% endif %}</span>
+            </div>
+            {% if u.limit is not None %}
+            <div class="mt-1 h-2 rounded bg-slate-100">
+                <div class="h-2 rounded {% if u.at_limit %}bg-amber-500{% else %}bg-slate-900{% endif %}" style="width: {{ u.percent }}%"></div>
+            </div>
+            {% endif %}
+            {% if u.over_limit %}
+
+            <p class="mt-1 text-xs text-amber-700">Over your plan's limit. Existing data is safe, but you can't add more until you're back under it or upgrade.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
     {% if not subscription.is_paid %}
     <div class="grid gap-4 sm:grid-cols-2">
         {% for key, plan in plans %}
+
         <div class="rounded-lg border border-slate-200 bg-white p-6">
             <p class="font-semibold">{{ plan.name }}</p>
             <p class="mt-1 text-2xl font-semibold">{{ plan.price }}</p>
@@ -47,6 +71,9 @@
             <p class="mt-2 text-sm text-slate-500">Up to {{ plan.limits.projects }} projects</p>
             <form method="post" action="{% url 'billing_checkout' key %}" class="mt-4">{% csrf_token %}
                 <button class="w-full rounded-md bg-slate-900 px-3 py-2 text-sm text-white hover:bg-slate-700">
+
+
+
                     Upgrade to {{ plan.name }}
                 </button>
             </form>
@@ -54,6 +81,7 @@
 
         {% endfor %}
     </div>
+
     {% endif %}
 </div>
 {% endblock %}

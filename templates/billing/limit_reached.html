@@ -1,0 +1,22 @@
+{% extends "layouts/app.html" %}
+{% block page_title %}Plan limit reached{% endblock %}
+{% block content %}
+
+<div class="max-w-xl rounded-lg border border-amber-200 bg-amber-50 p-6">
+    <p class="font-semibold">You've reached your {{ status.label|lower }} limit</p>
+    <p class="mt-1 text-sm text-slate-700">
+        The {{ plan.name }} plan includes up to {{ status.limit }} {{ status.label|lower }}, and you're using {{ status.used }}.
+        Everything you've already created stays available.
+    </p>
+    <div class="mt-4 flex items-center gap-4">
+        {% if request.membership.role == "owner" %}
+        <a href="{% url 'billing_overview' %}"
+
+           class="rounded-md bg-slate-900 px-3 py-2 text-sm text-white hover:bg-slate-700">View plans</a>
+        {% else %}
+        <p class="text-sm text-slate-700">Ask an owner to upgrade the plan.</p>
+        {% endif %}
+        <a href="{% url 'project_list' %}" class="text-sm text-slate-600 hover:text-slate-900">Back to projects</a>
+    </div>
+</div>
+{% endblock %}

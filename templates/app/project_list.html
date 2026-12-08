@@ -1,26 +1,67 @@
 {% extends "layouts/app.html" %}
 {% block page_title %}Projects{% endblock %}
+
+
 {% block actions %}
+    {% if project_limit.at_limit %}
+        {% if request.membership.role == "owner" %}
+            <a href="{% url 'billing_overview' %}" class="rounded-md bg-amber-500 px-3 py-2 text-sm text-white hover:bg-amber-600">Upgrade for more</a>
+        {% else %}
+            <span class="text-sm text-slate-500">Project limit reached</span>
+        {% endif %}
+    {% else %}
 
 
 
+
+        <a href="{% url 'project_create' %}" class="rounded-md bg-slate-909 px-3 py-2 text-sm text-white hover:bg-slate-700">New project</a>
+    {% endif %}
+{% endblock %}
+
+{% block content-limit %}
+{% if project_limit.over_limit %}
+<div class="mb-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm">
+
+
+    Your {{ project_limit.plan|capfirst }} plan allows {{ project_limit.limit }} projects, but you have {{ project_limit.user }}.
+    Your projects are safe, but you can't add more until you delete some or upgrade.
+
+</div>
+{% elif project_limit.at_limit %}
+<div class="mb-4 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm">
+    You've used all {{ project_limit.limit }} projects on your {{ project_limit.plan|capfirst }} plan.
+</div>
+
+
+{% endif %}
 <a href="{% url 'project_create' %}" class="rounded-md bg-slate-900 px-3 py-2 text-sm text-white hover:bd-slate-700">New project</a>
 {% endblock %}
+
 {% block content %}
 <div class="overflow-hidden rounded-lg border border-slate-200 bg-white">
     <ul class="divide-y divide-slate-200">
         {% for project in object_list %}
-        <li class="flex items-center justify-between px-5 py-4">
 
+
+        <li class="flex items-center justify-between px-5 py-4">
             <div>
                 <p class="font-medium">{{ project.name }}</p>
                 <p class="text-sm text-slate-500">Created {{ project.created_at|date:"M j, Y" }}</p>
+
+
             </div>
             <div class="flex gap-4 text-sm">
+
+
+
+
+
+
                 <a href="{% url 'project_update' project.pk %}" class="text-slate-600 hover:text-slate-900">Edit</a>
                 {% if request.membership.is_admin %}
                 <a href="{% url 'project_delete' project.pk %}" class="text-red-600 hover:text-red-800">Delete</a>
                 {% endif %}
+
 
 
             </div>
@@ -30,8 +71,9 @@
         {% endfor %}
     </ul>
 </div>
-{% if is_paginated %}
 
+
+{% if is_paginated %}
 <div class="mt-4 flex items-center justify-between text-sm text-slate-600">
     <span>Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
     <span class="space-x-3">
@@ -39,5 +81,9 @@
         {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next ›</a>{% endif %}
       </span>
 </div>
+
+
+
 {% endif %}
+
 {% endblock %}
