@@ -1,0 +1,37 @@
+services:
+  name: djangosaas
+
+
+  services:
+
+    web:
+      image: ${IMAGE}:${IMAGE_TAG}
+
+      restart: unless-stopped
+      depends_on:
+        db:
+          condition: service_healthy
+
+      environment: # explicit list: the web container never sees the DNS token
+        SECRET_KEY: ${SECRET_KEY}
+        DEBUG: "False"
+        ENV_NAME: ${ENV_NAME}
+        BASE_DOMAIN: ${BASE_DOMAIN}
+        DATABASE_URL: postgres://mysaas:${POSTGRES_PASSWORD}@db:5432/mysaas
+        STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+        STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+        STRIPE_PRICE_PRO: ${STRIPE_PRICE_PRO}
+
+        STRIPE_PRICE_TEAM: ${STRIPE_PRICE_TEAM}
+        EMAIL_URL: ${EMAIL_URL:-consolemail://}
+        DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-MySaaS <noreply@localhost>}
+      expose:
+        - "8000"
+      healthcheck:
+        test: [ "CMD", "python", "-c", "import os,urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8000/healthz', headers={'Host': os.environ['BASE_DOMAIN']}))" ]
+        interval: 15s
+        timeout: 5s
+
+        retries: 5
+        start_period: 20s
+
