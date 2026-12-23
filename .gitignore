@@ -11,3 +11,8 @@ __pycache__
 
 static/css/app.css
 staticfiles/
+
+
+
+.vscode
+db.sqlite3

@@ -191,11 +191,10 @@ ALLOWED_HOSTS += [f".{BASE_DOMAIN}", BASE_DOMAIN]
 
 SESSION_COOKIE_NAME = f"sessionid_{ENV_NAME}"
 CSRF_COOKIE_NAME = f"csrftoken_{ENV_NAME}"
+
+
+
 CSRF_TRUSTED_ORIGINS = [f"https://{BASE_DOMAIN}", f"https://*.{BASE_DOMAIN}"]
-
-
-CSRF_TRUSTED_ORIGINS = [f"https://{BASE_DOMAIN}", f"https://*.{BASE_DOMAIN}"]
-
 AUTH_USER_MODEL = "accounts.User"
 
 AUTH_USER_MODEL = "accounts.User"
@@ -218,8 +217,8 @@ STRIPE_PRICES = {
     "team": env("STRIPE_PRICE_TEAM", default=""),
 }
 
-EMAIL_CONFIG = env.email_url("EMAIL_URL", default="consolemail://")
-vars().update(EMAIL_CONFIG)
+# EMAIL_CONFIG = env.email_url("EMAIL_URL", default="consolemail://")
+# vars().update(EMAIL_CONFIG)
 
 
 
