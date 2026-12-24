@@ -157,10 +157,20 @@ WHITENOISE_MANIFEST_STRICT = False
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@wellington.codes")
+SERVER_EMAIL = env("SERVER_EMAIL", default=DEFAULT_FROM_EMAIL)
+
 MAILERS = {
 
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        "OPTIONS": {
+            "host": env("SES_SMTP_HOST", default=""),
+            "port": env.int("SES_SMTP_PORT", default=587),
+            "username": env("SES_SMTP_USER", default=""),
+            "password": env("SES_SMTP_PASSWORD", default=""),
+            "use_tls": True,
+        },
 
     },
 }
