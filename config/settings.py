@@ -193,7 +193,7 @@ ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 SITE_ID = 1
 
 
-CELERY_BROKER_URL = env("REDIST_URL")
+CELERY_BROKER_URL = env("REDIS_URL")
 BASE_DOMAIN = env("BASE_DOMAIN", default="lvh.me")   # prod: yoursaas.com
 ALLOWED_HOSTS += [f".{BASE_DOMAIN}", BASE_DOMAIN]
 
