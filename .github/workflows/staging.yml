@@ -62,10 +62,7 @@ jobs:
         .tools/tailwindcss-linux-x64 -i static_src/input.css -o static/css/app.css --minify
         ls -lh static/css/app.css
 
-    - name: Collect static and run tests
-      run: |
-        .venv/bin/python manage.py collectstatic --noinput
-        .venv/bin/python manage.py test
+    - run: python manage.py test
   deploy:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
