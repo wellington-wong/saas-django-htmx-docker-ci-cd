@@ -42,6 +42,7 @@ jobs:
       - run: pip install -r requirements.txt
 
 
+      
       - name: Cache Tailwind CLI
         uses: actions/cache@v4
         with:
@@ -49,15 +50,19 @@ jobs:
           key: tailwindcss-linux-x64-v4.1.16-${{ runner.os }}-${{ runner.arch }}
 
       - name: Build Tailwind CSS
-        run: |
-            
-          if [ ! -x .tools/tailwindcss-linux-x64 ]; then  
+        shell: bash
+          
+        run: |  
+          set -euo pipefail
+          if [ ! -x .tools/tailwindcss-linux-x64 ]; then
             mkdir -p .tools
-            curl -sSfL -o .tools/tailwindcss-linux-x64 \
+            curl -fsSL --retry 3 --retry-delay 2 -o .tools/tailwindcss-linux-x64.tmp \
               https://github.com/tailwindlabs/tailwindcss/releases/download/v4.1.16/tailwindcss-linux-x64
-            chmod +x .tools/tailwindcss-linux-x64
+            chmod +x .tools/tailwindcss-linux-x64.tmp
+            mv .tools/tailwindcss-linux-x64.tmp .tools/tailwindcss-linux-x64
           fi
           mkdir -p static/css
+          
           .tools/tailwindcss-linux-x64 -i static_src/input.css -o static/css/app.css --minify
           ls -lh static/css/app.css
 
