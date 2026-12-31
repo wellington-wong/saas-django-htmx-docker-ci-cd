@@ -59,6 +59,7 @@ jobs:
             curl -fsSL --retry 3 --retry-delay 2 -o .tools/tailwindcss-linux-x64.tmp \
               https://github.com/tailwindlabs/tailwindcss/releases/download/v4.1.16/tailwindcss-linux-x64
             chmod +x .tools/tailwindcss-linux-x64.tmp
+            .tools/tailwindcss-linux-x64 --help >/dev/null && echo "OK"
             mv .tools/tailwindcss-linux-x64.tmp .tools/tailwindcss-linux-x64
           fi
           mkdir -p static/css
