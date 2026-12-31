@@ -6,6 +6,7 @@ WORKDIR /app
 FROM base AS css
 
 ARG TARGETARCH
+ARG TAILWIND_VERSION=v4.1.16
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 RUN case "$TARGETARCH" in arm64) A=arm64 ;; *) A=x64 ;; esac \
