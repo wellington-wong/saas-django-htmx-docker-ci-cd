@@ -18,3 +18,4 @@ staticfiles/
 db.sqlite3
 
 AGENTS.md
+.venv

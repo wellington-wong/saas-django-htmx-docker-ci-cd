@@ -65,6 +65,15 @@ jobs:
           
           .tools/tailwindcss-linux-x64 -i static_src/input.css -o static/css/app.css --minify
           ls -lh static/css/app.css
+      
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: |
+          uv python install 3.12
+          uv venv --python 3.12
+          uv pip install -r requirements.txt
 
       - name: Collect static and run tests
         run: |
